@@ -27,6 +27,8 @@ const AGENT_SETTINGS = [
   "google_calendar_agent_config",
   "disabled_outlook_skills",
   "outlook_agent_config",
+  "disabled_famulor_skills",
+  "famulor_agent_config",
   "imported_agent_skills",
   "agent_clarifying_questions_enabled",
   "agent_clarifying_questions_max_per_turn",

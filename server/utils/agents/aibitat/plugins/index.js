@@ -12,6 +12,7 @@ const { createFilesAgent } = require("./create-files/index.js");
 const { gmailAgent } = require("./gmail/index.js");
 const { outlookAgent } = require("./outlook/index.js");
 const { googleCalendarAgent } = require("./google-calendar/index.js");
+const { famulorAgent } = require("./famulor/index.js");
 const { requestUserInput } = require("./request-user-input.js");
 const { createScheduledJob } = require("./create-scheduled-job/index.js");
 const { modelRouterCooldown } = require("./model-router-cooldown.js");
@@ -31,6 +32,7 @@ module.exports = {
   gmailAgent,
   outlookAgent,
   googleCalendarAgent,
+  famulorAgent,
   requestUserInput,
   createScheduledJob,
   modelRouterCooldown,
@@ -50,6 +52,7 @@ module.exports = {
   [gmailAgent.name]: gmailAgent,
   [outlookAgent.name]: outlookAgent,
   [googleCalendarAgent.name]: googleCalendarAgent,
+  [famulorAgent.name]: famulorAgent,
   [requestUserInput.name]: requestUserInput,
   [createScheduledJob.name]: createScheduledJob,
   [modelRouterCooldown.name]: modelRouterCooldown,

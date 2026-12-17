@@ -564,6 +564,58 @@ const TRANSLATIONS = {
           },
         },
       },
+      famulor: {
+        title: "Famulor",
+        description:
+          "Enable your agent to work with Famulor AI voice agents - list assistants, phone numbers, calls and campaigns, read call transcripts, start outbound calls and add leads to campaigns via the Famulor API.",
+        docs: "Read the documentation",
+        apiKey: "Famulor API Key",
+        apiKeyHelp:
+          "A workspace API key from your Famulor workspace (Settings → API & MCP). Starts with fam_.",
+        baseUrl: "API Base URL",
+        baseUrlHelp:
+          "Leave the default unless you use a Famulor white-label domain. Must use HTTPS.",
+        testConnection: "Test connection",
+        testing: "Testing...",
+        testOk: "Connected to Famulor",
+        saveBeforeTest: "Save your changes before testing.",
+        search: "Search Famulor skills",
+        categories: {
+          read: { title: "Read" },
+          write: { title: "Actions (asks for approval)" },
+        },
+        skills: {
+          listAssistants: {
+            title: "List Assistants",
+            description: "List the Famulor assistants in the workspace",
+          },
+          listPhoneNumbers: {
+            title: "List Phone Numbers",
+            description: "List the phone numbers in the workspace",
+          },
+          listCalls: {
+            title: "List Calls",
+            description: "List recent calls with status and summary",
+          },
+          getCall: {
+            title: "Get Call",
+            description: "Read one call with its summary and transcript",
+          },
+          listCampaigns: {
+            title: "List Campaigns",
+            description: "List outbound call campaigns and their status",
+          },
+          makeCall: {
+            title: "Make Call",
+            description:
+              "Start a real outbound call with a Famulor assistant after approval",
+          },
+          addLeadToCampaign: {
+            title: "Add Lead to Campaign",
+            description: "Add a contact to a call campaign after approval",
+          },
+        },
+      },
       outlook: {
         title: "Outlook 連携機能",
         description:

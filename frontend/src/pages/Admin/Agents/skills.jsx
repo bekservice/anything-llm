@@ -9,6 +9,7 @@ import CreateFileSkillPanel from "./CreateFileSkillPanel";
 import GMailSkillPanel from "./GMailSkillPanel";
 import GoogleCalendarSkillPanel from "./GoogleCalendarSkillPanel";
 import OutlookSkillPanel from "./OutlookSkillPanel";
+import FamulorSkillPanel from "./FamulorSkillPanel";
 import {
   MagnifyingGlass,
   File,
@@ -28,6 +29,7 @@ import GenerateSaveImages from "@/media/agents/generate-save-files.png";
 import FileSystemImage from "@/media/agents/file-system.png";
 import GMailIcon from "./GMailSkillPanel/gmail.png";
 import OutlookIcon from "./OutlookSkillPanel/outlook.png";
+import FamulorIcon from "./FamulorSkillPanel/famulor.png";
 import GoogleCalendarIcon from "./GoogleCalendarSkillPanel/google-calendar.png";
 import ScheduledJobsImage from "@/media/agents/scheduled-jobs.png";
 
@@ -171,6 +173,16 @@ export const getAppIntegrationSkills = (t) => ({
     skill: "outlook-agent",
     Icon: ({ size }) => (
       <img src={OutlookIcon} alt="Outlook" width={size} height={size} />
+    ),
+    mode: ["singleUserOnly"],
+  },
+  "famulor-agent": {
+    title: t("agent.skill.famulor.title"),
+    description: t("agent.skill.famulor.description"),
+    component: FamulorSkillPanel,
+    skill: "famulor-agent",
+    Icon: ({ size }) => (
+      <img src={FamulorIcon} alt="Famulor" width={size} height={size} />
     ),
     mode: ["singleUserOnly"],
   },

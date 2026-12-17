@@ -58,6 +58,8 @@ const SystemSettings = {
     "google_calendar_agent_config",
     "disabled_outlook_skills",
     "outlook_agent_config",
+    "disabled_famulor_skills",
+    "famulor_agent_config",
     "imported_agent_skills",
     "agent_clarifying_questions_enabled",
     "agent_clarifying_questions_max_per_turn",
@@ -87,6 +89,8 @@ const SystemSettings = {
     "google_calendar_agent_config",
     "disabled_outlook_skills",
     "outlook_agent_config",
+    "disabled_famulor_skills",
+    "famulor_agent_config",
     "agent_sql_connections",
     "agent_clarifying_questions_enabled",
     "agent_clarifying_questions_max_per_turn",
@@ -381,6 +385,51 @@ const SystemSettings = {
         return JSON.stringify({});
       } finally {
         OutlookBridge.reset();
+      }
+    },
+    disabled_famulor_skills: (updates) => {
+      try {
+        const skills = updates.split(",").filter((skill) => !!skill);
+        return JSON.stringify(skills);
+      } catch {
+        console.error(`Could not validate disabled famulor skills.`);
+        return JSON.stringify([]);
+      }
+    },
+    famulor_agent_config: async (update) => {
+      const {
+        normalizeBaseUrl,
+      } = require("../utils/agents/aibitat/plugins/famulor/lib");
+      try {
+        const existingConfig = safeJsonParse(
+          (await SystemSettings.get({ label: "famulor_agent_config" }))?.value,
+          {}
+        );
+        if (!update) return JSON.stringify({});
+
+        const newConfig =
+          typeof update === "string" ? safeJsonParse(update, {}) : update;
+        const mergedConfig = { ...existingConfig };
+
+        mergeStringField(
+          mergedConfig,
+          newConfig,
+          "apiKey",
+          (v) => !v.match(/^\*+$/)
+        );
+        if (newConfig.baseUrl !== undefined) {
+          // Throws on invalid URLs; the catch below keeps the stored config.
+          mergedConfig.baseUrl = normalizeBaseUrl(newConfig.baseUrl);
+        }
+
+        return JSON.stringify(mergedConfig);
+      } catch (e) {
+        console.error(`Could not validate famulor agent config:`, e.message);
+        const existingConfig = safeJsonParse(
+          (await SystemSettings.get({ label: "famulor_agent_config" }))?.value,
+          {}
+        );
+        return JSON.stringify(existingConfig);
       }
     },
     agent_sql_connections: async (updates) => {
